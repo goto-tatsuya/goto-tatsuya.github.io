@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="../style-subpage.css">
+    <title>今年僕がwith AIで証明した定理</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        MathJax = {
+          tex: {
+            inlineMath: [['$', '$']],
+            macros: {
+                forces: "\\Vdash",
+                Hechler: "\\mathbb{D}",
+                restrict: "\\upharpoonright",
+                stem: "\\operatorname{stem}",
+                dom: "\\operatorname{dom}",
+                ran: "\\operatorname{ran}",
+                append: "{}^\\frown",
+                seq: ["\\langle #1 \\rangle", 1],
+            }
+          }
+        };
+    </script>
+</head>
+
+<body>
+<h1>今年僕がwith AIで証明した定理</h1>
+<p style="text-align: right;">
+執筆者: <a href="https://t-goto.jp">後藤 達哉</a>, 執筆日: 2026年11月28日
+</p>
+<p>これは、<a href="https://adventar.org/calendars/13086">mixi2 for math Advent Calendar 2026</a> の7日目の記事です！</p>
+<p>どうも、実数の集合論を研究しているポスドクのGotoです。AIが数学の重要な問題を次々に解いていることで世間の注目を浴びた1年でしたね。
+私もAIを使ってかなりたくさんの定理を証明したので、紹介していきます。</p>
+<h2>universally null sets</h2>
+<p>GPT 6 Astraが出てすぐに聞いてみたら解けちゃったやつ。
+universally null setとは実数の集合でどんな原子なしBore有限測度で測っても零になる集合のことです。</p>
+<p>次のような問題を解けました。</p>
+<ul>
+<li>Millerモデルという集合論の宇宙において、サイズが連続体濃度のuniversally null setが存在する</li>
+<li>$\mathbb{PT}_{f,g}$モデルという集合論の宇宙においてはサイズが連続体濃度のuniversally null setが存在しない</li>
+<li>universally null setは強制法で壊れうる</li>
+</ul>
+<p>特に1つ目の問題はLebesgueの分解定理という測度論では有名だけど集合論ではほぼ使われることのない道具を応用して解けたのが面白いです。そしてこの結果はBrendle-Larsonの未解決問題を問いています (Brendle先生は僕の博士学生時代の指導教員)。</p>
+<p>プレプリント：<a href="https://arxiv.org/abs/2607.12936">https://arxiv.org/abs/2607.12936</a></p>
+<h2>Ramsey均質性の関係のBorel-Tukey還元</h2>
+<p> $\mathbf{Hom}^r_m$を自然数の$r$個組それぞれを$m$個の色を使って色塗りする彩色と自然数の部分集合の間のほとんど均質関係を意味します。
+ 無限Ramseyの定理からこれは非自明な関係となります。</p>
+<p>$\mathbf{Hom}^r_m$の基数不変量は全部同じになるんですが、もっと精密に見て、Borel-Tukey還元で見たらどうなるんだろうと言う問いに部分的に答えています。</p>
+<p>セミコロン$;$で関係の「sequential composition」を表すとき、$\mathbf{Hom}^2_2; \mathbf{Hom}^2_2; \mathbf{Hom}^2_2 \rightarrow \mathbf{Hom}^3_2$は言えるが、$\mathbf{Hom}^2_2; \mathbf{Hom}^2_2 \rightarrow \mathbf{Hom}^2_2$は言えないというのが主定理です。</p>
+<p>ざっくり言えば、3つ組2色のRamsey関係は2つ組2色のRamsey関係を3回使えば解けるが、2回使うだけでは解けないという結果です。逆数学で使う還元関係ではこんなことは起こらないんですが、Borel-Tukey還元だとこういう結果になるんですね。</p>
+<p>$\mathbf{Hom}^2_2; \mathbf{Hom}^2_2 \not \rightarrow \mathbf{Hom}^2_2$の証明は長いですがかなり賢いことをしています。対角線論法なんてなんのその、Shelahのクリーチャー強制法の議論を思い起こさせるノルムの議論なんかも使っています。</p>
+<p>プレプリント：<a href="https://arxiv.org/abs/2609.23494">https://arxiv.org/abs/2609.23494</a></p>
+<h2>Hechler拡大はb-minimal</h2>
+<p>これはMartin Goldsternとの共同研究の成果でもあります。</p>
+<p>集合論の宇宙$V \subseteq W$について$W$が$V$のb-minimal extensionとは、どんな新しいreal $x \in W \smallsetminus V$についても$W$は$V[x]$のweakly $\omega^\omega$-boundingとなることを意味します。</p>
+<p>weakly $\omega^\omega$-boundingとは、どんな大きい方の宇宙のreal $y$についても小さい方の宇宙のreal $z$が存在して、$z$は無限回$y$を上回るというものです。</p>
+<p>Hechler強制法自体はdominating realを足すので、weakly $\omega^\omega$-boundingではないんですが、中間のモデルを考えてそこから上のモデルを見たらweakly $\omega^\omega$-boundingになっているんですね。</p>
+<p>証明は3つの既存の定理を組み合わせるものでした。</p>
+<ul>
+<li>Hechler強制法で付け加わる新しいrealは必ずCohen realを生成する</li>
+<li>Cohen realとその上のdominating realがあると、category-amoebaなrealが生まれる</li>
+<li>が、他方でHechler realはcategory-amoebaなrealは付け加えない</li>
+</ul>
+<p>Martinと一生懸命具体的な新しいrealを色々見たりして考察していたんですが、AIによってあっさりと解決されちゃいました。</p>
+<p>プレプリント：<a href="https://arxiv.org/abs/2609.17153">https://arxiv.org/abs/2609.17153</a> (with Martin Goldstern)</p>
+<h2>Davies-RogersのHausdorff測度の基数不変量</h2>
+<p>Davies-Rogersはコンパクト距離空間とゲージ関数の組でその空間自身のHausdorff測度は$\infty$であり、どんな部分集合のHausdorff測度も$0$または$\infty$の値しか取らない (つまり正の実数の値を取らない)ものを構成しました。
+つまりざっくり言えば小さい集合か大きい集合しかなく中間的な部分集合がない空間ですね。</p>
+<p>このHausdorff測度が$0$な部分集合のなすイデアルを$\mathcal{N}^h_\Omega$と書くとき、$\operatorname{add}(\mathcal{N}) &lt; \operatorname{add}(\mathcal{N}^h_\Omega)$が無矛盾なことを示しました。
+つまり、Lebesgue測度$0$の$\kappa$加法性はこのHausdorff測度の$\kappa$加法性を一般には導かないんですね。</p>
+<p>大半のHausdorff測度はその加法性がLebesgue測度$0$の加法性から従うことは先行研究ですでに分かっており、そうでない例を出したという結果です。</p>
+<p>プレプリント：<a href="https://arxiv.org/abs/2610.08549">https://arxiv.org/abs/2610.08549</a></p>
+<h2>$s$次元Hausdorff測度の基数不変量</h2>
+<p>一つ上の病的なHausdorff測度の話と違ってこれは普通のHausdorff測度に関する結果です。</p>
+<p>実数直線の$s$次元Hausdorff測度$0$イデアル ($0 &lt; s &lt; 1$)を$\mathcal{N}^s$と書くことにします。
+このとき、$\mathcal{N}^s$の2つの基数不変量$\operatorname{cov}, \operatorname{non}$はそれぞれ$s$によらないことを示しました。
+これはShelah--SteprānsおよびElekes--Steprānsの未解決問題を解いています。</p>
+<p>$\operatorname{cov}$や$\operatorname{non}$という用語を使わず説明してみます。</p>
+<ol>
+<li>$3$次元の立方体$[0, 1]^3$をHausdorff次元が$2$次元以下の図形を使って$κ$個で覆えるならば、実は同じ個数$κ$で立方体を$1$次元以下の図形で覆えます。 </li>
+<li>立方体の部分集合でHausdorff次元$1$次元以上のものがあれば、実はそれと同じ濃度の$2$次元以上のものがあります。</li>
+</ol>
+<p>解決には、Kevin RenとHong Wangの近年証明されたFurstenberg集合予想を使っています。Hong WangはFurstenberg集合予想そのものではないですが、それと密接に関係した$3$次元掛合予想の解決でFields賞を受賞しています。
+そのような結果を集合論に応用できたのはとても面白いと思います。</p>
+<p>プレプリント：<a href="https://arxiv.org/abs/2611.29506">https://arxiv.org/abs/2611.29506</a></p>
+<h2>その他</h2>
+<p>まだ公表していないがAIで証明した定理も他に何個かあります。</p>
+<h2>雑感</h2>
+<p>AIと数学に関してはポジティブネガティブ含めいろんな感情が渦巻いており整理しきれておりません。
+「AIで論文書きまくってAIをよく思わない数学者に嫌われるんじゃないか」というのが一番のネガティブな感情ですかね。
+とはいえ、色々雑感を書いていたらこの記事に収まりそうにないです。</p>
+</body>
+</html>
